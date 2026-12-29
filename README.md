@@ -1,4 +1,4 @@
-﻿# Diabetic Retinopathy Severity Screening Using Deep Learning
+# Diabetic Retinopathy Severity Screening Using Deep Learning
 
 ## 1. Project Overview
 
@@ -69,24 +69,24 @@ Each image is associated with a numerical diagnosis label ranging from 0 to 4.
 
 ### Classification Categories
 
-| Label | Severity         | Description 
-
-| 0     | No DR            | No visible signs of diabetic retinopathy. 
-| 1     | Mild             | Mild non-proliferative diabetic retinopathy. 
-| 2     | Moderate         | Moderate non-proliferative diabetic retinopathy. 
-| 3     | Severe           | Severe non-proliferative diabetic retinopathy. 
-| 4     | Proliferative DR | Advanced diabetic retinopathy involving abnormal blood vessel growth.
+| Label | Severity | Description |
+|---|---|---|
+| 0 | No DR | No visible signs of diabetic retinopathy. |
+| 1 | Mild | Mild non-proliferative diabetic retinopathy. |
+| 2 | Moderate | Moderate non-proliferative diabetic retinopathy. |
+| 3 | Severe | Severe non-proliferative diabetic retinopathy. |
+| 4 | Proliferative DR | Advanced diabetic retinopathy involving abnormal blood vessel growth. |
 
 ### Dataset Distribution
 
-| Class                | Number of Images 
-
-| No DR (0)            | 1,805 
-| Mild (1)             | 370 
-| Moderate (2)         | 999 
-| Severe (3)           | 193 
-| Proliferative DR (4) | 295 
-| **Total**            | **3,662** 
+| Class | Number of Images |
+|---|---:|
+| No DR (0) | 1,805 |
+| Mild (1) | 370 |
+| Moderate (2) | 999 |
+| Severe (3) | 193 |
+| Proliferative DR (4) | 295 |
+| **Total** | **3,662** |
 
 The dataset exhibits significant class imbalance, with the No DR category containing considerably more images than the Mild and Severe categories.
 
@@ -96,12 +96,12 @@ This imbalance can cause a model to favour majority classes during training, pot
 
 The dataset was divided into three subsets:
 
-| Dataset    | Number of Images 
-
-| Training   | 2,563 
-| Validation | 549 
-| Testing    | 550 
-| **Total**  | **3,662** 
+| Dataset | Number of Images |
+|---|---:|
+| Training | 2,563 |
+| Validation | 549 |
+| Testing | 550 |
+| **Total** | **3,662** |
 
 - **Training set:** Used to train the neural network and learn image features.
 - **Validation set:** Used to monitor model performance and support model development.
@@ -196,15 +196,15 @@ Data augmentation is applied to training images to improve generalization and re
 
 The training transformations include:
 
-| Transformation         | Configuration 
-
-| Resize                 | 224 × 224 
-| Random Horizontal Flip | Probability = 0.5 
-| Random Rotation        | ±10 degrees 
-| Color Jitter           | Brightness = 0.2 
-| Color Jitter           | Contrast = 0.2 
-| Tensor Conversion      | Applied 
-| Normalization          | ImageNet statistics 
+| Transformation | Configuration |
+|---|---|
+| Resize | 224 × 224 |
+| Random Horizontal Flip | Probability = 0.5 |
+| Random Rotation | ±10 degrees |
+| Color Jitter | Brightness = 0.2 |
+| Color Jitter | Contrast = 0.2 |
+| Tensor Conversion | Applied |
+| Normalization | ImageNet statistics |
 
 Random transformations expose the model to slightly different versions of training images, helping it learn more robust visual features.
 
@@ -344,21 +344,21 @@ All four model variants were evaluated using the same five-class classification 
 
 The testing results are summarized below.
 
-| Model                  | Test Accuracy | Weighted F1
-
-| Standard Cross-Entropy | 81.45%        | 0.8142 
-| Focal Loss (γ = 2)     | 79.27%        | Not listed
-| Weighted Cross-Entropy | 82.00%        | 0.8155
-| Ordinal BCE            | 66.55%        | Not listed
+| Model | Test Accuracy | Weighted F1 |
+|---|---:|---:|
+| Standard Cross-Entropy | 81.45% | 0.8142 |
+| Focal Loss (γ = 2) | 79.27% | Not listed |
+| Weighted Cross-Entropy | **82.00%** | **0.8155** |
+| Ordinal BCE | 66.55% | Not listed |
 
 ### Additional Recall Observations
 
-| Model                  | Severe Recall | PDR Recall |
-
-| Standard Cross-Entropy |     45%       |     55%    |
-| Focal Loss             |     41%       |     48%    |
-| Weighted Cross-Entropy |     55%       |     41%    |
-| Ordinal BCE            |     38%       |     2%     |
+| Model | Severe Recall | PDR Recall |
+|---|---:|---:|
+| Standard Cross-Entropy | 45% | 55% |
+| Focal Loss | 41% | 48% |
+| Weighted Cross-Entropy | **55%** | 41% |
+| Ordinal BCE | 38% | 2% |
 
 ### Interpretation
 
@@ -475,13 +475,13 @@ The intended user journey is:
 
 The system retains all five classes internally while treating the two most advanced stages as high-risk outcomes in its screening interpretation.
 
-| Predicted Class  | Screening Interpretation 
-
-| No DR            | No DR detected by the model
-| Mild             | Mild DR 
-| Moderate         | Moderate DR
-| Severe           | Consult an expert 
-| Proliferative DR | Consult an expert 
+| Predicted Class | Screening Interpretation |
+|---|---|
+| No DR | No DR detected by the model |
+| Mild | Mild DR |
+| Moderate | Moderate DR |
+| Severe | Consult an expert |
+| Proliferative DR | Consult an expert |
 
 Both Severe and Proliferative DR are mapped to the same user-facing recommendation because both require specialist attention.
 
@@ -514,23 +514,22 @@ Diabetic-Retinopathy-Screening/
 ├── test.py
 │
 ├── README.md
-├── requirements.txt
-└── index.html
+└── requirements.txt
 ```
 
 ### File Descriptions
 
-| File               | Responsibility 
-
-| `split_dataset.py` | Prepares the training, validation and testing splits. 
-| `dataset.py`       | Loads retinal images and their corresponding labels. 
-| `transforms.py`    | Defines image preprocessing and augmentation. 
-| `dataloaders.py`   | Creates PyTorch DataLoaders for model training and evaluation. 
-| `model.py`         | Defines the ResNet-18-based classification architecture. 
-| `train.py`         | Handles model training and optimization. 
-| `test.py`          | Evaluates model predictions using classification metrics. 
-| `best_model.pth`   | Stores trained model weights. 
-| `requirements.txt` | Contains the project's Python dependencies. 
+| File | Responsibility |
+|---|---|
+| `split_dataset.py` | Prepares the training, validation and testing splits. |
+| `dataset.py` | Loads retinal images and their corresponding labels. |
+| `transforms.py` | Defines image preprocessing and augmentation. |
+| `dataloaders.py` | Creates PyTorch DataLoaders for model training and evaluation. |
+| `model.py` | Defines the ResNet-18-based classification architecture. |
+| `train.py` | Handles model training and optimization. |
+| `test.py` | Evaluates model predictions using classification metrics. |
+| `best_model.pth` | Stores trained model weights. |
+| `requirements.txt` | Contains the project's Python dependencies. |
 
 ---
 
@@ -659,7 +658,7 @@ Training with additional retinal datasets could improve generalization across di
 **3. Explainable AI**
 
 Grad-CAM and other explainable AI techniques could be incorporated to highlight the retinal regions that influence the model's predictions.
-g
+
 This would help researchers and medical professionals better understand model behaviour.
 
 **4. Advanced Model Architectures**
